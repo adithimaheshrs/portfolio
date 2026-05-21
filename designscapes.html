@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DesignScapes — Adithi Mahesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css" />
+<style>
+  body { min-height: 100vh; }
+
+  .page {
+    padding: 0;
+    position: relative;
+  }
+
+  /* ─── PAGE TRANSITION VEIL ─── */
+  .veil {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--accent);
+    transform-origin: top;
+    animation: veil-out 1.05s cubic-bezier(.7,0,.2,1) forwards;
+    pointer-events: none;
+  }
+  .veil .label {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--paper);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(40px, 6vw, 88px);
+    letter-spacing: -0.02em;
+    animation: veil-label-out .55s ease-out forwards;
+  }
+  @keyframes veil-out {
+    0% { transform: scaleY(1); }
+    55% { transform: scaleY(1); }
+    100% { transform: scaleY(0); }
+  }
+  @keyframes veil-label-out {
+    0% { opacity: 0; transform: translate(-50%, -42%); }
+    35% { opacity: 1; transform: translate(-50%, -50%); }
+    100% { opacity: 0; transform: translate(-50%, -58%); }
+  }
+
+  /* ─── TOP BAR (matches landing) ─── */
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 28px clamp(20px, 3.5vw, 56px) 18px;
+    border-bottom: 1px solid var(--line);
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244,239,230,.86);
+    backdrop-filter: blur(10px);
+  }
+  .mark { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+  .mark .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent); }
+  .mark strong { font-weight: 600; }
+  .mark span { color: var(--mute); }
+  .crumb { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); text-align: center; }
+  .crumb em { font-style: normal; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  nav.top { justify-self: end; display: flex; gap: 28px; font-size: 13px; }
+  nav.top a { text-decoration: none; color: var(--ink); padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color .25s, color .25s; }
+  nav.top a:hover { border-bottom-color: var(--ink); }
+  nav.top a.active { color: var(--mute); }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: clamp(64px, 9vh, 120px) clamp(20px, 3.5vw, 56px) 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .hero .role::before {
+    content: ""; display: block; width: 28px; height: 1px; background: var(--ink);
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(64px, 10vw, 168px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+  .hero h1 .it {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .hero .stamp {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+  .hero .stamp em { font-style: normal; color: var(--ink); }
+  .hero-tag {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    font-size: clamp(16px, 1.2vw, 20px);
+    line-height: 1.55;
+    max-width: 60ch;
+    color: var(--ink-2);
+  }
+  .hero-tag .em {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ─── FILTER STRIP ─── */
+  .filters {
+    position: sticky; top: 78px; z-index: 40;
+    padding: 14px clamp(20px, 3.5vw, 56px);
+    background: rgba(244,239,230,.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .view-toggle {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute);
+  }
+  .view-toggle button {
+    background: transparent; border: 0; cursor: pointer;
+    color: var(--mute); padding: 4px; border-radius: 4px;
+    transition: color .25s, background .25s;
+  }
+  .view-toggle button.on { color: var(--ink); background: var(--paper-2); }
+
+  /* ─── SECTIONS ─── */
+  section.block {
+    padding: 64px clamp(20px, 3.5vw, 56px);
+    border-bottom: 1px solid var(--line);
+  }
+  .block-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 28px;
+    gap: 24px;
+  }
+  .block-head h2 {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(28px, 3vw, 44px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .block-head h2 .it {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .block-head .count {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ─── GALLERY GRID ─── */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(14px, 1.6vw, 24px);
+  }
+  .card {
+    text-decoration: none; color: var(--ink);
+    display: flex; flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform .35s ease;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card:hover .thumb { box-shadow: 0 18px 36px -16px rgba(40,30,20,.4); }
+  .card:hover .thumb .arr { opacity: 1; transform: translate(0, 0); }
+
+  .thumb {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow .35s ease;
+    aspect-ratio: 4 / 3;
+  }
+  .thumb .arr {
+    position: absolute; top: 14px; right: 14px;
+    width: 30px; height: 30px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translate(-6px, 6px);
+    transition: opacity .25s, transform .35s ease;
+    z-index: 3;
+  }
+  .thumb .tag {
+    position: absolute; top: 14px; left: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    background: rgba(244,239,230,.92);
+    color: var(--ink);
+    backdrop-filter: blur(4px);
+    z-index: 3;
+  }
+  .card-meta { display: flex; flex-direction: column; gap: 4px; }
+  .card-meta .num {
+    font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .card-meta .ttl {
+    font-size: clamp(18px, 1.4vw, 22px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .card-meta .ttl .it { font-family: var(--display); font-style: italic; font-weight: 400; }
+  .card-meta .sub {
+    font-size: 13px;
+    color: var(--mute);
+    line-height: 1.4;
+  }
+
+  /* Span helpers */
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+  .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: span 12; }
+
+  /* ─── THUMB FLAVORS (placeholder art) ─── */
+  .t-warm   { background: radial-gradient(120% 90% at 30% 25%, #e0a07f, #c96442 60%, #6e3624); }
+  .t-sage   { background: radial-gradient(120% 90% at 70% 30%, #aabd9f, #5e7558 60%, #2a3a30); }
+  .t-cream  { background: radial-gradient(120% 90% at 35% 35%, #efe8d6, #c8bea3 60%, #8a8170); position: relative; }
+  .t-ink    { background: radial-gradient(120% 90% at 60% 35%, #3a342c, #1a1612 70%); }
+  .t-paper  { background: var(--paper-2); }
+  .t-stripe {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, #c96442, #e08b69);
+  }
+  .t-grid {
+    background:
+      linear-gradient(rgba(0,0,0,.08) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(0,0,0,.08) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--paper-2);
+  }
+  .t-circles {
+    background: var(--paper-2);
+    position: relative; overflow: hidden;
+  }
+  .t-circles::after {
+    content: ""; position: absolute; inset: 12%;
+    background:
+      radial-gradient(circle at 30% 35%, #c96442 0 22%, transparent 23%),
+      radial-gradient(circle at 70% 60%, #3a4d3f 0 18%, transparent 19%),
+      radial-gradient(circle at 45% 75%, #d4cfb6 0 14%, transparent 15%);
+  }
+  .t-type {
+    background: var(--ink);
+    color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-style: italic; font-weight: 300;
+    font-size: clamp(48px, 6vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    padding: 24px;
+    text-align: center;
+  }
+  .t-type small { display: block; font-family: var(--mono); font-style: normal; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; margin-top: 12px; }
+
+  /* ─── BLOG LIST ─── */
+  .posts { display: flex; flex-direction: column; }
+  .post {
+    display: grid;
+    grid-template-columns: 80px 1.2fr 2.4fr auto;
+    align-items: center;
+    gap: 28px;
+    padding: 22px 8px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    position: relative;
+    transition: padding-left .35s ease, background .25s ease;
+  }
+  .post:last-child { border-bottom: 1px solid var(--line); }
+  .post::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0; background: var(--accent);
+    transition: width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .post:hover { padding-left: 22px; background: var(--paper-2); }
+  .post:hover::before { width: 4px; }
+  .post:hover .p-arr { transform: translate(4px, -4px); color: var(--accent); }
+  .post .p-num,
+  .post .p-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .post .p-date span { color: var(--ink); margin-right: 6px; }
+  .post .p-body { display: flex; flex-direction: column; gap: 4px; }
+  .post .p-ttl {
+    font-size: clamp(18px, 1.5vw, 24px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .post .p-ttl .it { font-family: var(--display); font-style: italic; font-weight: 400; }
+  .post .p-sub {
+    font-size: 13.5px;
+    color: var(--mute);
+    line-height: 1.4;
+    max-width: 56ch;
+  }
+  .post .p-arr {
+    width: 24px; height: 24px;
+    color: var(--ink);
+    transition: transform .35s ease, color .25s ease;
+  }
+
+  /* ─── NEWSLETTER STRIP ─── */
+  .newsletter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    padding: 64px clamp(20px, 3.5vw, 56px);
+    border-bottom: 1px solid var(--line);
+  }
+  .newsletter h3 {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(32px, 3.4vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .newsletter h3 .it { font-family: var(--display); font-style: italic; font-weight: 300; color: var(--accent); }
+  .news-form {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 8px;
+  }
+  .news-form input {
+    flex: 1; border: 0; background: transparent; outline: none;
+    padding: 10px 4px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .news-form input::placeholder { color: var(--mute); }
+  .news-form button {
+    background: var(--ink); color: var(--paper);
+    border: 0; padding: 10px 18px; border-radius: 999px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s;
+  }
+  .news-form button:hover { background: var(--accent); }
+  .news-note {
+    margin-top: 12px;
+    font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px clamp(20px, 3.5vw, 56px) 28px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+  footer .links { display: flex; gap: 22px; }
+  footer .links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color .25s; }
+  footer .links a:hover { border-bottom-color: var(--ink-2); }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(20,18,16,.85);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 40px;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox.open { display: flex; animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .lightbox .stage {
+    background: var(--paper);
+    border-radius: 6px;
+    max-width: 980px; width: 100%;
+    max-height: 90vh; overflow: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .lightbox .stage .img {
+    aspect-ratio: 4/5;
+    background: var(--paper-2);
+  }
+  .lightbox .stage .info {
+    padding: 36px 32px;
+    display: flex; flex-direction: column; gap: 16px;
+    min-width: 0;
+  }
+  .lightbox .stage .info .meta {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .lightbox .stage .info h2 {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(26px, 2.4vw, 36px);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .lightbox .stage .info h2 .it { font-family: var(--display); font-style: italic; font-weight: 300; color: var(--accent); }
+  .lightbox .stage .info p {
+    margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2);
+  }
+  .lightbox .stage .info .tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: auto;
+  }
+  .lightbox .stage .info .tags span {
+    font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .lightbox .close {
+    position: absolute; top: 18px; right: 18px;
+    background: var(--paper);
+    border: 0;
+    width: 38px; height: 38px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .span-4 { grid-column: span 6; }
+    .span-8 { grid-column: span 12; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 12px; padding-top: 48px; padding-bottom: 40px; }
+    .hero h1 { font-size: clamp(54px, 14vw, 100px); }
+    .hero .stamp { text-align: left; }
+    .filters { top: 64px; padding: 10px 22px; }
+    .topbar { padding: 18px 22px 14px; }
+    section.block { padding: 44px 22px; }
+    .span-4, .span-6 { grid-column: span 12; }
+    .post { grid-template-columns: 60px 1fr auto; gap: 14px; padding: 18px 4px; }
+    .post .p-date { display: none; }
+    .newsletter { grid-template-columns: 1fr; gap: 18px; padding: 44px 22px; }
+    .lightbox .stage { grid-template-columns: 1fr; }
+    .lightbox .stage .img { aspect-ratio: 4/3; }
+  }
+  @media (max-width: 520px) {
+    .topbar { grid-template-columns: 1fr auto; }
+    .crumb { display: none; }
+    nav.top { gap: 16px; font-size: 12px; }
+    .block-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .post { grid-template-columns: 1fr auto; }
+    .post .p-num { display: none; }
+    footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="veil"><span class="label">DesignScapes</span></div>
+
+<div class="page">
+
+  <!-- ─── TOP BAR ─── -->
+  <header class="topbar">
+    <div class="mark">
+      <span class="dot"></span>
+      <strong>A · M</strong>
+      <span>/ portfolio</span>
+    </div>
+    <div class="crumb">index &nbsp;/&nbsp; <em>designscapes</em></div>
+    <nav class="top">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="designscapes.html" class="active">DesignScapes</a>
+      <a href="contact.html">Contact ↗</a>
+    </nav>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero rise">
+    <div>
+      <div class="role">a visual scrapbook</div>
+      <h1>Design<span class="it">scapes</span><span style="color:var(--accent)">.</span></h1>
+    </div>
+    <div class="stamp">
+      vol. <em>26</em><br/>
+      24 pieces<br/>
+      08 notes
+    </div>
+    <p class="hero-tag">
+      A loose collection of <span class="em">pure design</span> work —
+      type studies, posters, UI explorations, the occasional doodle —
+      and short notes on the things I notice while making them.
+      Updated whenever the page asks for it.
+    </p>
+  </section>
+
+  <!-- ─── FILTERS ─── -->
+  <div class="filters" id="filterBar">
+    <div class="chip-row">
+      <button class="chip on" data-filter="all">All</button>
+      <button class="chip" data-filter="type">Type</button>
+      <button class="chip" data-filter="poster">Posters</button>
+      <button class="chip" data-filter="ui">UI explorations</button>
+      <button class="chip" data-filter="brand">Brand</button>
+      <button class="chip" data-filter="motion">Motion</button>
+    </div>
+    <div class="view-toggle">
+      <span>view</span>
+      <button class="on" title="Grid view" data-view="grid">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </button>
+      <button title="List view" data-view="list">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── DESIGN GALLERY ─── -->
+  <section class="block">
+    <div class="block-head">
+      <h2><span class="it">Pieces</span> — recent design</h2>
+      <span class="count" id="visibleCount">12 pieces</span>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <!-- Row 1 -->
+      <a class="card span-8" data-cat="type" data-title="Quiet Light" data-tag="Type · 2026" data-desc="Specimen layout exploring Fraunces' optical sizes against a single line of Geist Mono. Printed on Arctic Volume cream, no bleeds.">
+        <div class="thumb t-type">Quiet<br/>Light<small>type specimen — 2026</small><div class="arr">↗</div><div class="tag">Type</div></div>
+        <div class="card-meta"><span class="num">01 · type</span><span class="ttl"><span class="it">Quiet</span> Light</span><span class="sub">A specimen layout for Fraunces, printed on cream.</span></div>
+      </a>
+      <a class="card span-4" data-cat="poster" data-title="After-Hours" data-tag="Poster · 2026" data-desc="Risograph poster series for an evening film programme. Two-color (terracotta + ink), printed at A2.">
+        <div class="thumb t-warm"><div class="arr">↗</div><div class="tag">Poster</div></div>
+        <div class="card-meta"><span class="num">02 · poster</span><span class="ttl">After-Hours</span><span class="sub">Riso poster series for an evening film programme.</span></div>
+      </a>
+
+      <!-- Row 2 -->
+      <a class="card span-4" data-cat="ui" data-title="Studio shelf" data-tag="UI · 2026" data-desc="A library navigation pattern I keep coming back to — left rail with deep nesting, ink-on-cream, restrained density.">
+        <div class="thumb t-grid"><div class="arr">↗</div><div class="tag">UI</div></div>
+        <div class="card-meta"><span class="num">03 · ui</span><span class="ttl">Studio shelf</span><span class="sub">A library navigation pattern I keep coming back to.</span></div>
+      </a>
+      <a class="card span-4" data-cat="brand" data-title="Field Press" data-tag="Brand · 2026" data-desc="Identity exploration for a fictional indie press. Ink wordmark, sage secondary, a single italic accent.">
+        <div class="thumb t-sage"><div class="arr">↗</div><div class="tag">Brand</div></div>
+        <div class="card-meta"><span class="num">04 · brand</span><span class="ttl"><span class="it">Field</span> Press</span><span class="sub">Identity exploration for a fictional indie press.</span></div>
+      </a>
+      <a class="card span-4" data-cat="motion" data-title="Soft loop" data-tag="Motion · 2026" data-desc="Five-second loop study exploring soft, organic timing curves. Ink on cream, exported as a webm for a project landing.">
+        <div class="thumb t-circles"><div class="arr">↗</div><div class="tag">Motion</div></div>
+        <div class="card-meta"><span class="num">05 · motion</span><span class="ttl">Soft loop</span><span class="sub">A five-second loop in soft, organic timing.</span></div>
+      </a>
+
+      <!-- Row 3 -->
+      <a class="card span-6" data-cat="poster" data-title="Long Exhale" data-tag="Poster · 2025" data-desc="Single-poster cover for a guided breath practice. Hand-set Fraunces, printed at A1, hangs in the studio doorway.">
+        <div class="thumb t-cream"><div class="arr">↗</div><div class="tag">Poster</div></div>
+        <div class="card-meta"><span class="num">06 · poster</span><span class="ttl">Long <span class="it">Exhale</span></span><span class="sub">Single-poster cover for a guided breath practice.</span></div>
+      </a>
+      <a class="card span-6" data-cat="ui" data-title="Reading mode" data-tag="UI · 2025" data-desc="A reading-mode UI study with two type ramps and a single accent. Designed to be the only screen open at 9 PM.">
+        <div class="thumb t-paper" style="display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+          <div style="font-family: 'Fraunces', serif; font-style: italic; font-size: 36px; color: var(--ink);">— Reading mode</div>
+          <div style="font-family: 'Geist Mono'; font-size: 10px; letter-spacing: .2em; color: var(--mute);">UI STUDY · 2025</div>
+          <div class="arr">↗</div><div class="tag">UI</div>
+        </div>
+        <div class="card-meta"><span class="num">07 · ui</span><span class="ttl">Reading mode</span><span class="sub">A reading-mode UI with two type ramps and one accent.</span></div>
+      </a>
+
+      <!-- Row 4 -->
+      <a class="card span-4" data-cat="type" data-title="Counters" data-tag="Type · 2025" data-desc="A close-crop type study, looking at how Fraunces handles its counters at large display sizes.">
+        <div class="thumb t-ink"><div class="arr">↗</div><div class="tag">Type</div></div>
+        <div class="card-meta"><span class="num">08 · type</span><span class="ttl">Counters</span><span class="sub">A close-crop study of Fraunces' display counters.</span></div>
+      </a>
+      <a class="card span-4" data-cat="brand" data-title="Plot" data-tag="Brand · 2025" data-desc="A small brand kit for a fictional community garden — seed-packet inspired, two colors and a single illustration system.">
+        <div class="thumb t-stripe"><div class="arr">↗</div><div class="tag">Brand</div></div>
+        <div class="card-meta"><span class="num">09 · brand</span><span class="ttl">Plot</span><span class="sub">A small kit for a fictional community garden.</span></div>
+      </a>
+      <a class="card span-4" data-cat="poster" data-title="Off the grid" data-tag="Poster · 2025" data-desc="A weekend poster done at the printmaking studio. Two passes, mis-registration kept on purpose.">
+        <div class="thumb t-warm"><div class="arr">↗</div><div class="tag">Poster</div></div>
+        <div class="card-meta"><span class="num">10 · poster</span><span class="ttl">Off the grid</span><span class="sub">A weekend poster from the printmaking studio.</span></div>
+      </a>
+
+      <!-- Row 5 -->
+      <a class="card span-8" data-cat="ui" data-title="Index pattern" data-tag="UI · 2024" data-desc="A revisited index pattern — table-of-contents as a primary navigation element, not an afterthought.">
+        <div class="thumb t-sage"><div class="arr">↗</div><div class="tag">UI</div></div>
+        <div class="card-meta"><span class="num">11 · ui</span><span class="ttl"><span class="it">Index</span> pattern</span><span class="sub">Table of contents as primary navigation.</span></div>
+      </a>
+      <a class="card span-4" data-cat="motion" data-title="Curtain" data-tag="Motion · 2024" data-desc="A page-transition study — a colored curtain that lifts after settling on the title for a beat.">
+        <div class="thumb t-ink" style="display:flex; align-items:center; justify-content:center;">
+          <div style="font-family: 'Fraunces', serif; font-style: italic; font-size: 40px; color: var(--accent);">— curtain</div>
+          <div class="arr">↗</div><div class="tag">Motion</div>
+        </div>
+        <div class="card-meta"><span class="num">12 · motion</span><span class="ttl">Curtain</span><span class="sub">A colored page-transition study.</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── BLOG / NOTES ─── -->
+  <section class="block">
+    <div class="block-head">
+      <h2><span class="it">Notes</span> — short writing</h2>
+      <span class="count">08 essays · est. 4 min read</span>
+    </div>
+
+    <div class="posts">
+      <a class="post" href="#">
+        <span class="p-num">N° 08</span>
+        <span class="p-date"><span>May</span> 18, 2026</span>
+        <span class="p-body">
+          <span class="p-ttl">On <span class="it">subtraction</span> as a design move</span>
+          <span class="p-sub">A short note on what gets better when you remove a feature instead of polishing it.</span>
+        </span>
+        <svg class="p-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+      <a class="post" href="#">
+        <span class="p-num">N° 07</span>
+        <span class="p-date"><span>Apr</span> 30, 2026</span>
+        <span class="p-body">
+          <span class="p-ttl">The home screen is a promise</span>
+          <span class="p-sub">What the first surface of an app actually communicates — and how often it lies.</span>
+        </span>
+        <svg class="p-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+      <a class="post" href="#">
+        <span class="p-num">N° 06</span>
+        <span class="p-date"><span>Mar</span> 22, 2026</span>
+        <span class="p-body">
+          <span class="p-ttl">Field notes from a <span class="it">commute</span></span>
+          <span class="p-sub">Ten days of unstructured observation — what people open, when they put it down, and why.</span>
+        </span>
+        <svg class="p-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+      <a class="post" href="#">
+        <span class="p-num">N° 05</span>
+        <span class="p-date"><span>Feb</span> 11, 2026</span>
+        <span class="p-body">
+          <span class="p-ttl">Type at small sizes wants room</span>
+          <span class="p-sub">A short brief for designers shipping dense interfaces: pick one ramp, give it air, hold the line.</span>
+        </span>
+        <svg class="p-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+      <a class="post" href="#">
+        <span class="p-num">N° 04</span>
+        <span class="p-date"><span>Jan</span> 04, 2026</span>
+        <span class="p-body">
+          <span class="p-ttl">A research notebook is a design tool</span>
+          <span class="p-sub">Why the messy in-between document does more work than the polished deck — and how to keep it useful.</span>
+        </span>
+        <svg class="p-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+      <a class="post" href="#">
+        <span class="p-num">N° 03</span>
+        <span class="p-date"><span>Dec</span> 12, 2025</span>
+        <span class="p-body">
+          <span class="p-ttl">Quiet UI, loud system</span>
+          <span class="p-sub">A small love letter to design systems whose components look unremarkable until you try to remove one.</span>
+        </span>
+        <svg class="p-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── NEWSLETTER ─── -->
+  <section class="newsletter">
+    <h3>Get the <span class="it">next note</span>,<br/>in your inbox.</h3>
+    <div>
+      <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+        <input type="email" placeholder="you@somewhere.com" required>
+        <button type="submit">Subscribe →</button>
+      </form>
+      <div class="news-note">no spam — roughly one note a month</div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span>© Adithi Mahesh · 2026 · designscapes</span>
+    <div class="links">
+      <a href="mailto:adithi@email.com">email</a>
+      <a href="#">linkedin</a>
+      <a href="#">behance</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="close" id="lbClose" aria-label="Close">✕</button>
+  <div class="stage">
+    <div class="img" id="lbImg"></div>
+    <div class="info">
+      <div class="meta" id="lbMeta">Type · 2026</div>
+      <h2 id="lbTitle">Title</h2>
+      <p id="lbDesc">Description</p>
+      <div class="tags" id="lbTags">
+        <span>Fraunces</span><span>Geist Mono</span><span>print</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Veil removal
+  setTimeout(() => { const v = document.querySelector('.veil'); if (v) v.remove(); }, 1200);
+
+  // ─── Filter chips ───
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  const visibleCount = document.getElementById('visibleCount');
+  function applyFilter(filter) {
+    let n = 0;
+    cards.forEach(card => {
+      const match = filter === 'all' || card.dataset.cat === filter;
+      card.style.display = match ? '' : 'none';
+      if (match) n++;
+    });
+    visibleCount.textContent = `${n} piece${n === 1 ? '' : 's'}`;
+  }
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('on'));
+      chip.classList.add('on');
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  // ─── View toggle (grid <-> list) ───
+  const viewBtns = document.querySelectorAll('[data-view]');
+  const gallery = document.getElementById('gallery');
+  viewBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      viewBtns.forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      if (b.dataset.view === 'list') {
+        gallery.style.gridTemplateColumns = '1fr';
+        document.querySelectorAll('.card').forEach(c => {
+          c.style.gridColumn = 'span 12';
+          c.style.flexDirection = 'row';
+          c.style.alignItems = 'center';
+          c.style.gap = '24px';
+          const thumb = c.querySelector('.thumb');
+          if (thumb) { thumb.style.width = '180px'; thumb.style.flex = '0 0 180px'; thumb.style.aspectRatio = '4/3'; }
+        });
+      } else {
+        gallery.style.gridTemplateColumns = '';
+        document.querySelectorAll('.card').forEach(c => {
+          c.style.gridColumn = '';
+          c.style.flexDirection = '';
+          c.style.alignItems = '';
+          c.style.gap = '';
+          const thumb = c.querySelector('.thumb');
+          if (thumb) { thumb.style.width = ''; thumb.style.flex = ''; thumb.style.aspectRatio = ''; }
+        });
+      }
+    });
+  });
+
+  // ─── Lightbox ───
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbMeta = document.getElementById('lbMeta');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbDesc = document.getElementById('lbDesc');
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const thumb = card.querySelector('.thumb');
+      lbImg.className = 'img ' + (thumb.className.replace('thumb', '').trim());
+      lbMeta.textContent = card.dataset.tag || '';
+      lbTitle.textContent = card.dataset.title || '';
+      lbDesc.textContent = card.dataset.desc || '';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+</script>
+
+<!-- ─── TWEAKS PANEL ─── -->
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#7a4f8a",
+    "paper": "#f3eee4",
+    "grain": true,
+    "veil": true,
+    "density": "regular",
+    "showNewsletter": true,
+    "italicAccent": true
+  }/*EDITMODE-END*/;
+
+  // CSS / DOM application — runs on tweak change
+  const DENSITY_GAPS = {
+    compact: '10px',
+    regular: 'clamp(14px, 1.6vw, 24px)',
+    comfy:   '40px',
+  };
+
+  function applyTweaks(t) {
+    const root = document.documentElement.style;
+    root.setProperty('--accent', t.accent);
+    root.setProperty('--paper', t.paper);
+    // Recompute paper-2 as a slightly darker shade of paper
+    root.setProperty('--paper-2', `color-mix(in oklab, ${t.paper} 88%, #1a1612)`);
+    root.setProperty('--gallery-gap', DENSITY_GAPS[t.density] || DENSITY_GAPS.regular);
+    const gal = document.querySelector('.gallery');
+    if (gal) gal.style.gap = DENSITY_GAPS[t.density] || DENSITY_GAPS.regular;
+
+    const grain = document.querySelector('.grain');
+    if (grain) grain.style.display = t.grain ? '' : 'none';
+
+    const news = document.querySelector('.newsletter');
+    if (news) news.style.display = t.showNewsletter ? '' : 'none';
+
+    // Toggle the italic display-serif accent on / off
+    document.body.classList.toggle('no-italic', !t.italicAccent);
+  }
+
+  // One-time stylesheet: when italic accent is off, swap .it spans to sans
+  if (!document.getElementById('twk-no-italic')) {
+    const s = document.createElement('style');
+    s.id = 'twk-no-italic';
+    s.textContent = `
+      body.no-italic .it { font-family: var(--sans) !important; font-style: normal !important; color: var(--ink) !important; font-weight: 500 !important; }
+      body.no-italic .veil .label, body.no-italic .pullquote { font-family: var(--sans); font-style: normal; }
+    `;
+    document.head.appendChild(s);
+  }
+
+  // If veil is disabled, remove it immediately on init
+  if (!TWEAK_DEFAULTS.veil) {
+    const v = document.querySelector('.veil');
+    if (v) v.remove();
+  }
+  // Apply defaults synchronously before React mounts so first paint reflects them
+  applyTweaks(TWEAK_DEFAULTS);
+
+  function Panel() {
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    React.useEffect(() => { applyTweaks(t); }, [t]);
+    return (
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Color" />
+        <TweakColor label="Accent" value={t.accent}
+          options={['#c96442', '#3a4d3f', '#3e5a8a', '#7a4f8a', '#a8743a', '#1a1612']}
+          onChange={(v) => setTweak('accent', v)} />
+        <TweakColor label="Paper" value={t.paper}
+          options={['#f3eee4', '#ece8db', '#f6f4ef', '#e8e2d2', '#1c1a17']}
+          onChange={(v) => setTweak('paper', v)} />
+
+        <TweakSection label="Layout" />
+        <TweakRadio label="Density" value={t.density}
+          options={['compact', 'regular', 'comfy']}
+          onChange={(v) => setTweak('density', v)} />
+        <TweakToggle label="Italic display accent" value={t.italicAccent}
+          onChange={(v) => setTweak('italicAccent', v)} />
+
+        <TweakSection label="Atmosphere" />
+        <TweakToggle label="Noise / grain" value={t.grain}
+          onChange={(v) => setTweak('grain', v)} />
+        <TweakToggle label="Page transition veil" value={t.veil}
+          onChange={(v) => setTweak('veil', v)} />
+
+        <TweakSection label="Sections" />
+        <TweakToggle label="Newsletter" value={t.showNewsletter}
+          onChange={(v) => setTweak('showNewsletter', v)} />
+      </TweaksPanel>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<Panel />);
+</script>
+</body>
+</html>

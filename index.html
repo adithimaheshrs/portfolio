@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Work — Adithi Mahesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css" />
+<style>
+  body { min-height: 100vh; }
+  .page {
+    display: flex; flex-direction: column;
+    padding: 28px clamp(20px, 3.5vw, 56px) 0;
+    gap: 22px;
+    min-height: 100vh;
+  }
+
+  /* ─── TOP STRIP (mirrors landing) ─── */
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    gap: 24px;
+  }
+  .mark { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+  .mark .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent); }
+  .mark strong { font-weight: 600; }
+  .mark span { color: var(--mute); }
+  .issue { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); text-align: center; }
+  .issue em { font-style: normal; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  nav.top { justify-self: end; display: flex; gap: 28px; font-size: 13px; letter-spacing: 0.01em; }
+  nav.top a { text-decoration: none; color: var(--ink); padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color .25s, color .25s; }
+  nav.top a:hover { border-bottom-color: var(--ink); }
+  nav.top a.active { color: var(--mute); }
+  nav.top a.active::before {
+    content: ""; display: inline-block; width: 6px; height: 6px;
+    border-radius: 999px; background: var(--accent); margin-right: 8px;
+    transform: translateY(-2px);
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 28px;
+    padding-top: 18px;
+  }
+  .head .crumb {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--mute);
+    margin-bottom: 16px;
+  }
+  .head h1 {
+    margin: 0;
+    font-family: var(--sans); font-weight: 500;
+    font-size: clamp(56px, 9vw, 142px);
+    line-height: 0.9; letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+  .head h1 .it { font-family: var(--display); font-style: italic; font-weight: 300; color: var(--accent-2); letter-spacing: -0.02em; }
+  .head .aside {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 18px;
+    text-align: right;
+    padding-bottom: 14px;
+  }
+  .head .aside .count {
+    font-family: var(--display); font-style: italic; font-weight: 300;
+    font-size: clamp(40px, 4vw, 64px); line-height: 0.9; color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .head .aside .desc {
+    max-width: 26ch; font-size: 14.5px; line-height: 1.5; color: var(--ink-2);
+  }
+  .head .aside .stamp {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--mute);
+  }
+
+  /* ─── INDEX-COLUMN LABEL ROW ─── */
+  .colhead {
+    display: grid;
+    grid-template-columns: 64px 1.6fr 1fr 0.7fr 0.6fr 28px;
+    gap: 24px;
+    padding: 14px 4px 12px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ─── FEATURED ─── */
+  .featured {
+    display: grid;
+    grid-template-columns: 1.05fr 1.05fr;
+    gap: clamp(20px, 3vw, 44px);
+    align-items: stretch;
+    padding: 28px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .featured-art {
+    position: relative; border-radius: 4px; overflow: hidden;
+    min-height: 320px;
+    aspect-ratio: 4 / 3;
+    background:
+      radial-gradient(60% 80% at 35% 30%, #6f8a76, #3a4d3f 60%, #1f2a23 100%);
+    box-shadow: 0 12px 36px -16px rgba(40,30,20,.35);
+  }
+  .featured-art::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 50% at 50% 50%, transparent, rgba(0,0,0,.35)),
+      repeating-linear-gradient(42deg, rgba(255,255,255,.04) 0 2px, transparent 2px 6px);
+  }
+  .featured-art .moon {
+    position: absolute; top: 18%; left: 50%; transform: translateX(-50%);
+    width: 38%; aspect-ratio: 1; border-radius: 999px;
+    background: radial-gradient(circle at 38% 35%, #f1eddc, #c8c0a6 65%, #7c7560 100%);
+    box-shadow: inset -10px -14px 22px rgba(0,0,0,.32), 0 0 60px rgba(220, 210, 180, .18);
+  }
+  .featured-art .badge {
+    position: absolute; bottom: 18px; left: 18px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(243,238,228,.78);
+    background: rgba(0,0,0,.28); padding: 6px 10px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+  }
+
+  .featured-body {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 8px 4px;
+  }
+  .featured-body .kicker {
+    display: flex; gap: 14px; align-items: center;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--mute);
+  }
+  .featured-body .kicker .pill {
+    color: var(--paper); background: var(--accent-2);
+    padding: 4px 10px; border-radius: 999px; letter-spacing: 0.14em;
+  }
+  .featured-body h2 {
+    margin: 6px 0 0;
+    font-family: var(--sans); font-weight: 500;
+    font-size: clamp(44px, 5.4vw, 78px);
+    line-height: 0.92; letter-spacing: -0.035em;
+  }
+  .featured-body h2 .it { font-family: var(--display); font-style: italic; font-weight: 300; color: var(--accent); }
+  .featured-body .lede {
+    max-width: 44ch; font-size: clamp(16px, 1.1vw, 18.5px); line-height: 1.55; color: var(--ink-2);
+    margin: 4px 0 0;
+  }
+  .featured-body .lede .em { font-family: var(--display); font-style: italic; color: var(--accent); }
+  .featured-meta {
+    margin-top: auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .featured-meta dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+  .featured-meta dd { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .featured-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    align-self: flex-start;
+    padding: 12px 18px;
+    background: var(--ink); color: var(--paper);
+    border-radius: 4px;
+    font-size: 13.5px; text-decoration: none;
+    transition: background .25s ease, transform .25s ease;
+    margin-top: 14px;
+  }
+  .featured-cta:hover { background: var(--accent); transform: translateY(-2px); }
+  .featured-cta svg { transition: transform .25s ease; }
+  .featured-cta:hover svg { transform: translate(3px, -3px); }
+
+  /* ─── INDEX ROWS ─── */
+  .index-wrap { padding-top: 32px; }
+  .index-title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    margin-bottom: 8px;
+  }
+  .index-title h3 {
+    margin: 0;
+    font-family: var(--sans); font-weight: 500; letter-spacing: -0.02em;
+    font-size: clamp(20px, 1.7vw, 26px);
+  }
+  .index-title h3 .it { font-family: var(--display); font-style: italic; font-weight: 300; color: var(--accent); }
+  .index-title .lbl {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--mute);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 64px 1.6fr 1fr 0.7fr 0.6fr 28px;
+    gap: 24px;
+    padding: 22px 4px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none; color: inherit;
+    position: relative;
+    transition: background .25s ease, padding .25s ease;
+  }
+  .row:hover { background: color-mix(in oklab, var(--paper-2) 55%, transparent); padding-left: 12px; padding-right: 12px; }
+  .row:hover .ttl { color: var(--accent); }
+  .row:hover .arr { transform: translate(3px, -3px); color: var(--accent); }
+  .row:hover .thumb { transform: scale(1.04) rotate(-1deg); }
+
+  .row .num {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+    color: var(--mute);
+  }
+  .row .main { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .row .thumb {
+    width: 52px; height: 66px; border-radius: 3px; flex: 0 0 auto;
+    overflow: hidden; position: relative;
+    transition: transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .row .thumb.t-sage { background: radial-gradient(60% 70% at 35% 35%, #8aa190, #3a4d3f 70%, #1f2a23 100%); }
+  .row .thumb.t-warm { background: linear-gradient(160deg, #c96442 0%, #e08b69 100%); }
+  .row .thumb.t-warm::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.18) 9px 10px); }
+  .row .thumb.t-sage::after { content: ""; position: absolute; inset: 14px; border-radius: 999px; background: radial-gradient(circle at 38% 35%, #ece3c4, #968d72 65%); box-shadow: inset -3px -5px 8px rgba(0,0,0,.3); }
+  .row .thumb.t-clay { background: linear-gradient(150deg, #d4c8a8 0%, #8a8170 100%); }
+  .row .thumb.t-clay::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 8px, rgba(0,0,0,.08) 8px 9px); }
+  .row .thumb.t-blue { background: radial-gradient(60% 70% at 50% 50%, #708d9a, #3a4f5a 70%, #1e2c33 100%); }
+  .row .thumb.t-blue::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.08) 6px 7px); }
+  .row .thumb.t-rose { background: linear-gradient(150deg, #c98a85, #8a4d50 70%); }
+  .row .thumb.t-rose::after { content: ""; position: absolute; inset: 18% 22%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.4), transparent 60%); }
+
+  .row .body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .row .ttl {
+    font-family: var(--sans); font-weight: 500;
+    font-size: clamp(22px, 1.85vw, 28px);
+    letter-spacing: -0.02em; line-height: 1.1;
+    color: var(--ink);
+    transition: color .25s ease;
+  }
+  .row .ttl .it { font-family: var(--display); font-style: italic; font-weight: 400; }
+  .row .sub {
+    font-size: 14px; line-height: 1.4; color: var(--mute);
+    max-width: 46ch;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .row .type {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .row .type::before {
+    content: ""; width: 6px; height: 6px; border-radius: 999px;
+    background: var(--accent);
+  }
+  .row .type.research::before { background: var(--accent-2); }
+  .row .type.design::before { background: var(--accent); }
+  .row .year { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); letter-spacing: 0.04em; }
+  .row .read {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--mute);
+  }
+  .row .arr { color: var(--ink); transition: transform .25s ease, color .25s ease; }
+
+  .row.draft { opacity: 0.55; cursor: default; }
+  .row.draft:hover { background: transparent; padding-left: 4px; padding-right: 4px; }
+  .row.draft .ttl { color: var(--mute); }
+  .row.draft .stamp {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--mute);
+    border: 1px solid var(--line);
+    padding: 3px 8px; border-radius: 999px;
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  /* ─── BOTTOM STRIP (mirrors landing) ─── */
+  .end {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 0 22px;
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+  .end .left { display: flex; align-items: center; gap: 14px; }
+  .end .live {
+    width: 7px; height: 7px; border-radius: 999px;
+    background: #4a8a5f;
+    box-shadow: 0 0 0 3px rgba(74,138,95,.18);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(74,138,95,.18); }
+    50% { box-shadow: 0 0 0 6px rgba(74,138,95,.05); }
+  }
+  .end .links { display: flex; gap: 22px; }
+  .end .links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color .25s; }
+  .end .links a:hover { border-bottom-color: var(--ink-2); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured-art { aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 900px) {
+    .page { padding: 20px 22px 0; }
+    .head { grid-template-columns: 1fr; align-items: start; }
+    .head .aside { align-items: flex-start; text-align: left; padding-bottom: 0; }
+    .head h1 { font-size: clamp(52px, 14vw, 92px); }
+    .featured-meta { grid-template-columns: 1fr 1fr; }
+    .colhead { grid-template-columns: 40px 1fr 0.6fr 24px; }
+    .colhead > :nth-child(3),
+    .colhead > :nth-child(5) { display: none; }
+    .row { grid-template-columns: 40px 1fr 0.6fr 24px; gap: 16px; padding: 18px 4px; }
+    .row .type, .row .read { display: none; }
+    .row .ttl { font-size: 22px; }
+    .row .sub { white-space: normal; }
+    .row .thumb { width: 44px; height: 56px; }
+  }
+  @media (max-width: 560px) {
+    .topbar { grid-template-columns: 1fr auto; gap: 14px; }
+    .issue { display: none; }
+    .head h1 { font-size: clamp(44px, 16vw, 74px); }
+    .colhead { display: none; }
+    .row { grid-template-columns: 40px 1fr 24px; }
+    .row .year { display: none; }
+    nav.top { gap: 16px; font-size: 12px; }
+    .end { flex-direction: column; gap: 10px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page rise">
+
+  <!-- ─── TOP ─── -->
+  <header class="topbar">
+    <div class="mark">
+      <span class="dot"></span>
+      <strong>A · M</strong>
+      <span>/ portfolio</span>
+    </div>
+    <div class="issue">VOL. 26 &nbsp;·&nbsp; ISSUE NO. 01&nbsp; ·&nbsp; MAY 2026</div>
+    <nav class="top">
+      <a href="index.html" class="active">Work</a>
+      <a href="about.html">About</a>
+      <a href="designscapes.html">DesignScapes</a>
+      <a href="contact.html">Contact ↗</a>
+    </nav>
+  </header>
+
+  <!-- ─── HEADER ─── -->
+  <section class="head">
+    <div>
+      <div class="crumb">Index &nbsp;/&nbsp; <span style="color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px;">work</span></div>
+      <h1>Selected<br/><span class="it">case studies</span>,<br/>2024&nbsp;—&nbsp;2026.</h1>
+    </div>
+    <div class="aside">
+      <div class="count"><span style="font-family: var(--sans); font-style: normal; font-weight: 500; color: var(--ink);">05</span> projects</div>
+      <p class="desc">Three research‑led briefs and two pseudo projects I wrote myself — each one ends with a thing I'd change.</p>
+      <div class="stamp">last updated · may 2026</div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURED ─── -->
+  <section class="featured" aria-label="Featured case study">
+    <a class="featured-art" href="case-study.html" aria-label="Open Lumen case study">
+      <div class="moon"></div>
+      <span class="badge">cover · lumen · 2026</span>
+    </a>
+    <div class="featured-body">
+      <div class="kicker">
+        <span class="pill">Featured</span>
+        <span>01 — Design</span>
+        <span>·</span>
+        <span>Pseudo brief</span>
+      </div>
+      <h2><span class="it">Lumen.</span><br/>A quiet ritual.</h2>
+      <p class="lede">
+        Re-imagining the evening <span class="em">wind-down</span> for a meditation app —
+        a six-month pseudo project exploring how software can hold space instead of demanding it.
+      </p>
+      <dl class="featured-meta">
+        <div><dt>Role</dt><dd>Lead UX &amp; product</dd></div>
+        <div><dt>Type</dt><dd>Pseudo brief</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Outcome</dt><dd>+62% session start</dd></div>
+      </dl>
+      <a class="featured-cta" href="case-study.html">
+        Read the case study
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── INDEX OF REMAINING ─── -->
+  <section class="index-wrap">
+    <div class="index-title">
+      <h3>The <span class="it">rest</span> of the index</h3>
+      <span class="lbl">04 entries · scroll to read</span>
+    </div>
+
+    <div class="colhead" aria-hidden="true">
+      <span>№</span>
+      <span>Title</span>
+      <span>Type</span>
+      <span>Year</span>
+      <span>Read</span>
+      <span></span>
+    </div>
+
+    <a class="row" href="case-study.html">
+      <span class="num">02</span>
+      <div class="main">
+        <div class="thumb t-warm"></div>
+        <div class="body">
+          <div class="ttl">Field <span class="it">Notes</span></div>
+          <div class="sub">A two-week diary study of hybrid commute rituals. Twelve participants, five interviews, one shipped brief.</div>
+        </div>
+      </div>
+      <span class="type research">Research</span>
+      <span class="year">2025</span>
+      <span class="read">06 min</span>
+      <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+    </a>
+
+    <a class="row" href="case-study.html">
+      <span class="num">03</span>
+      <div class="main">
+        <div class="thumb t-blue"></div>
+        <div class="body">
+          <div class="ttl">Quiet <span class="it">Hours</span></div>
+          <div class="sub">An HCI lab study on quiet-hours interaction patterns — how to interrupt a person without actually interrupting them.</div>
+        </div>
+      </div>
+      <span class="type research">Research</span>
+      <span class="year">2025</span>
+      <span class="read">08 min</span>
+      <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+    </a>
+
+    <a class="row" href="case-study.html">
+      <span class="num">04</span>
+      <div class="main">
+        <div class="thumb t-clay"></div>
+        <div class="body">
+          <div class="ttl"><span class="it">Margins.</span></div>
+          <div class="sub">Wayfinding research for a small independent library — how older readers actually move through the stacks.</div>
+        </div>
+      </div>
+      <span class="type research">Research</span>
+      <span class="year">2024</span>
+      <span class="read">07 min</span>
+      <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+    </a>
+
+    <a class="row" href="case-study.html">
+      <span class="num">05</span>
+      <div class="main">
+        <div class="thumb t-rose"></div>
+        <div class="body">
+          <div class="ttl">Postmark</div>
+          <div class="sub">A pseudo brief redesigning an email client around the inbox you'd actually want to come back to.</div>
+        </div>
+      </div>
+      <span class="type design">Design</span>
+      <span class="year">2024</span>
+      <span class="read">05 min</span>
+      <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+    </a>
+
+    <div class="row draft" aria-disabled="true">
+      <span class="num">06</span>
+      <div class="main">
+        <div class="thumb t-sage" style="opacity: 0.6;"></div>
+        <div class="body">
+          <div class="ttl">A pseudo-project on <span class="it">quiet hours</span></div>
+          <div class="sub">A longer piece on notification design — following the wind-down case study.</div>
+          <span class="stamp">In progress · summer 2026</span>
+        </div>
+      </div>
+      <span class="type">Writing</span>
+      <span class="year">— —</span>
+      <span class="read">soon</span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ─── BOTTOM STRIP ─── -->
+  <footer class="end">
+    <div class="left">
+      <span class="live"></span>
+      <span>AVAILABLE FOR FULL-TIME ROLES · MAY 2026</span>
+    </div>
+    <div class="links">
+      <a href="mailto:adithi@email.com">email</a>
+      <a href="#">linkedin</a>
+      <a href="#">behance</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
